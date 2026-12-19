@@ -1,0 +1,6 @@
+{
+  "appId": "com.bryar.bsupplierlist",
+  "appName": "B Supplier List",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
