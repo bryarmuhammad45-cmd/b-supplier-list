@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173c32">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
 <title>B Supplier List</title>
 <style>
 :root{--green:#173c32;--green2:#245344;--gold:#d6ad5c;--bg:#f3f5f2;--ink:#1d2924;--muted:#718078;--white:#fff;--red:#b74444}
@@ -125,10 +123,5 @@ $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{t
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw new Error();if(confirm('پاشەکەوتەکە بهێنمەوە؟ زانیارییە ئێستاییەکان جێگۆڕکێ دەکرێن.')){data=parsed;save();resetForm();alert('پاشەکەوتەکە گەڕێندرایەوە.')}}catch(err){alert('فایلی پاشەکەوت دروست نییە.')}e.target.value=''};
 load();render();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
 </script>
 </body></html>
