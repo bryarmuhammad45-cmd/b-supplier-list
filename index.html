@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173c32">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>B Supplier List</title>
+<style>
+:root{--green:#173c32;--green2:#245344;--gold:#d6ad5c;--bg:#f3f5f2;--ink:#1d2924;--muted:#718078;--white:#fff;--red:#b74444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--green),#285b48);color:white;padding:22px 16px 26px;border-radius:0 0 24px 24px}
+.head{max-width:760px;margin:auto}.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:bold;font-size:23px}
+h1{font-size:21px;margin:0}header p{margin:7px 0 0;color:#e4eee8;font-size:13px}
+main{max-width:760px;margin:16px auto;padding:0 12px 35px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-4px}
+.stat{background:white;border-radius:16px;padding:14px;box-shadow:0 3px 14px #173c3210}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.stat strong{font-size:20px;color:var(--green)}
+.panel{background:white;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 3px 14px #173c320c}
+.panel h2{font-size:16px;margin:0 0 14px;color:var(--green)}
+label{display:block;font-size:13px;margin:10px 0 6px;font-weight:bold}
+input,textarea,select{width:100%;border:1px solid #dce4de;border-radius:11px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 2px #24534418}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%;margin-top:14px}.secondary{background:#edf2ee;color:var(--green)}.danger{background:#fff0f0;color:var(--red)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:130px}.toolbar select{width:auto;min-width:130px}
+.item{border:1px solid #e6ece7;border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:12px;align-items:flex-start}
+.thumb{width:66px;height:66px;flex:0 0 66px;border-radius:11px;background:#eef2ee;object-fit:cover;display:grid;place-items:center;color:#91a097;font-size:23px}
+.details{flex:1;min-width:0}.item h3{font-size:15px;margin:1px 0 6px;color:var(--green);overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
+.money{font-weight:bold;color:#8a6724;font-size:14px;margin-top:5px}
+.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#fff4dc;color:#8a6724;margin-top:6px}.status.done{background:#e8f4eb;color:#287143}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.actions button{font-size:12px;padding:8px 10px}
+.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}
+.preview{width:76px;height:76px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:9px}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 0}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="head">
+ <div class="brand"><div class="logo">B</div><div><h1>B Supplier List</h1><p>لیستی کاڵاکانی پێویست بۆ کڕین</p></div></div>
+</div></header>
+<main>
+ <section class="summary">
+  <div class="stat"><small>کۆی پارەی کاڵا نەکڕدراوەکان</small><strong id="total">0 د.ع</strong></div>
+  <div class="stat"><small>ژمارەی کاڵا نەکڕدراوەکان</small><strong id="count">0</strong></div>
+ </section>
+ <section class="panel">
+  <h2 id="formTitle">＋ زیادکردنی کاڵای نوێ</h2>
+  <form id="itemForm">
+   <div class="grid">
+    <div class="full"><label for="name">ناوی کاڵا *</label><input id="name" required maxlength="100" placeholder="ناوی کاڵا بنووسە"></div>
+    <div><label for="seller">ناوی فرۆشیار (ئارەزوومەندانە)</label><input id="seller" maxlength="100" placeholder="ناوی فرۆشیار"></div>
+    <div><label for="phone">ژمارەی مۆبایل (ئارەزوومەندانە)</label><input id="phone" inputmode="tel" maxlength="30" placeholder="ژمارەی فرۆشیار"></div>
+    <div><label for="qty">ژمارە / دانە</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+    <div><label for="price">نرخی یەک دانە (د.ع)</label><input id="price" type="number" min="0" step="1" placeholder="0"></div>
+    <div class="full"><label for="photo">وێنەی کاڵا (ئارەزوومەندانە)</label><input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="پێشبینینی وێنە"></div>
+    <div class="full"><label for="note">تێبینی (ئارەزوومەندانە)</label><textarea id="note" rows="2" maxlength="500" placeholder="هەر تێبینییەکت هەیە..."></textarea></div>
+   </div>
+   <div class="note">کۆی نرخی کاڵا = ژمارە × نرخی یەک دانە. وێنە و ناوی فرۆشیار پێویست نین.</div>
+   <button class="primary" type="submit" id="saveBtn">هەڵگرتنی کاڵا</button>
+   <button class="secondary" type="button" id="cancelEdit" style="display:none;width:100%;margin-top:8px">پاشگەزبوونەوە لە دەستکاری</button>
+  </form>
+ </section>
+ <section class="panel">
+  <h2>📋 لیستی کاڵاکان</h2>
+  <div class="toolbar">
+   <input id="search" placeholder="گەڕان بە ناوی کاڵا یان فرۆشیار...">
+   <select id="filter"><option value="all">هەموو کاڵاکان</option><option value="pending">نەکڕدراوەکان</option><option value="done">کڕدراوەکان</option></select>
+  </div>
+  <div id="items"></div>
+ </section>
+ <section class="panel">
+  <h2>💾 پاراستن و گەڕاندنەوە</h2>
+  <div class="grid">
+   <button class="secondary" id="exportBtn">داگرتنی پاشەکەوت</button>
+   <button class="secondary" id="importBtn">هێنانەوەی پاشەکەوت</button>
+   <input id="importFile" type="file" accept="application/json" hidden>
+  </div>
+  <p class="note">زانیارییەکان لەسەر ئەم مۆبایلە هەڵدەگیرێن. بۆ پاراستنیان، بەردەوام پاشەکەوت وەربگرە.</p>
+ </section>
+ <div class="footer">B Supplier List • کارکردن بەبێ ئینتەرنێت</div>
+</main>
+<script>
+const KEY='bSupplierList_v1';
+let data=[]; let editing=null; let photoData='';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US').format(Math.round(Number(n)||0))+' د.ع';
+function load(){try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch(e){data=[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function totalOf(x){return (Number(x.qty)||1)*(Number(x.price)||0)}
+function render(){
+ const pending=data.filter(x=>!x.done);
+ $('total').textContent=money(pending.reduce((s,x)=>s+totalOf(x),0));
+ $('count').textContent=pending.length;
+ const q=$('search').value.trim().toLowerCase(), f=$('filter').value;
+ const shown=data.filter(x=>(f==='all'||(f==='done'?x.done:!x.done))&&(!q||[x.name,x.seller,x.phone,x.note].join(' ').toLowerCase().includes(q)));
+ $('items').innerHTML='';
+ if(!shown.length){$('items').innerHTML='<div class="empty">هیچ کاڵایەک نەدۆزرایەوە.<br>لە سەرەوە کاڵای نوێ زیاد بکە.</div>';return}
+ shown.slice().reverse().forEach(x=>{
+  const el=document.createElement('article');el.className='item';
+  const img=x.photo?`<img class="thumb" src="${x.photo}" alt="">`:'<div class="thumb">📦</div>';
+  const status=x.done?'<span class="status done">کڕدراوە</span>':'<span class="status">هێشتا نەکڕدراوە</span>';
+  el.innerHTML=`${img}<div class="details"><h3></h3><div class="meta"></div><div class="money"></div>${status}<div class="actions"><button class="secondary" data-act="toggle">${x.done?'گەڕاندنەوە بۆ نەکڕدراو':'نیشانەکردن وەک کڕدراو'}</button><button class="secondary" data-act="edit">دەستکاری</button><button class="danger" data-act="delete">سڕینەوە</button></div></div>`;
+  el.querySelector('h3').textContent=x.name;
+  const bits=[];if(x.seller)bits.push('فرۆشیار: '+x.seller);if(x.phone)bits.push('مۆبایل: '+x.phone);bits.push('ژمارە: '+(x.qty||1));if(x.note)bits.push('تێبینی: '+x.note);
+  el.querySelector('.meta').textContent=bits.join(' • ');
+  el.querySelector('.money').textContent=money(totalOf(x))+' کۆی نرخی ئەم کاڵایە';
+  el.querySelector('[data-act="toggle"]').onclick=()=>{x.done=!x.done;save()};
+  el.querySelector('[data-act="edit"]').onclick=()=>editItem(x.id);
+  el.querySelector('[data-act="delete"]').onclick=()=>{if(confirm('دڵنیایت لە سڕینەوەی ئەم کاڵایە؟')){data=data.filter(a=>a.id!==x.id);if(editing===x.id)resetForm();save()}};
+  $('items').appendChild(el);
+ });
+}
+function resetForm(){editing=null;photoData='';$('itemForm').reset();$('qty').value=1;$('preview').style.display='none';$('preview').src='';$('formTitle').textContent='＋ زیادکردنی کاڵای نوێ';$('saveBtn').textContent='هەڵگرتنی کاڵا';$('cancelEdit').style.display='none';$('photo').value=''}
+function editItem(id){const x=data.find(a=>a.id===id);if(!x)return;editing=id;photoData=x.photo||'';$('name').value=x.name;$('seller').value=x.seller||'';$('phone').value=x.phone||'';$('qty').value=x.qty||1;$('price').value=x.price??'';$('note').value=x.note||'';if(photoData){$('preview').src=photoData;$('preview').style.display='block'}else{$('preview').style.display='none'}$('formTitle').textContent='دەستکاریکردنی کاڵا';$('saveBtn').textContent='هەڵگرتنی گۆڕانکاری';$('cancelEdit').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(file.size>3*1024*1024){alert('تکایە وێنەیەک هەڵبژێرە کە قەبارەکەی کەمتر لە 3MB بێت.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{photoData=reader.result;$('preview').src=photoData;$('preview').style.display='block'};reader.readAsDataURL(file)});
+$('itemForm').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim();if(!name){alert('ناوی کاڵا بنووسە');return}const item={id:editing||('id_'+Date.now()+'_'+Math.random().toString(16).slice(2)),name,seller:$('seller').value.trim(),phone:$('phone').value.trim(),qty:Math.max(1,Number($('qty').value)||1),price:Math.max(0,Number($('price').value)||0),note:$('note').value.trim(),photo:photoData,done:false};if(editing){const old=data.find(x=>x.id===editing);if(old){item.done=old.done;data=data.map(x=>x.id===editing?item:x)}}else data.push(item);resetForm();save()});
+$('cancelEdit').onclick=resetForm;$('search').oninput=render;$('filter').onchange=render;
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='B-Supplier-List-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw new Error();if(confirm('پاشەکەوتەکە بهێنمەوە؟ زانیارییە ئێستاییەکان جێگۆڕکێ دەکرێن.')){data=parsed;save();resetForm();alert('پاشەکەوتەکە گەڕێندرایەوە.')}}catch(err){alert('فایلی پاشەکەوت دروست نییە.')}e.target.value=''};
+load();render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
